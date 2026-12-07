@@ -142,7 +142,7 @@ export default async function AboutPage() {
           ].map(({ Icon, title, sub }) => (
             <div
               key={title}
-              className="reveal lift-card card-surface rounded-xl p-6 text-center"
+              className="reveal card-surface rounded-xl p-6 text-center"
             >
               <Icon
                 className="w-6 h-6 mx-auto"

@@ -25,6 +25,20 @@ export function Hero({ banner }: { banner: Banner }) {
     let rafId = 0;
     let hovered = false;
 
+    // rAF hanya jalan selama glow masih bergerak menuju kursor —
+    // tidak ada loop terus-menerus saat mouse diam / di luar hero.
+    const tick = () => {
+      glowX += (mouseX - glowX) * 0.08;
+      glowY += (mouseY - glowY) * 0.08;
+      glow.style.left = `${glowX}px`;
+      glow.style.top = `${glowY}px`;
+      if (Math.abs(mouseX - glowX) > 0.5 || Math.abs(mouseY - glowY) > 0.5) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
     const onMove = (e: MouseEvent) => {
       const rect = hero.getBoundingClientRect();
       mouseX = e.clientX - rect.left;
@@ -33,23 +47,15 @@ export function Hero({ banner }: { banner: Banner }) {
         hovered = true;
         glow.style.opacity = "1";
       }
+      if (!rafId) rafId = requestAnimationFrame(tick);
     };
     const onLeave = () => {
       hovered = false;
       glow.style.opacity = "0";
     };
 
-    const tick = () => {
-      glowX += (mouseX - glowX) * 0.08;
-      glowY += (mouseY - glowY) * 0.08;
-      glow.style.left = `${glowX}px`;
-      glow.style.top = `${glowY}px`;
-      rafId = requestAnimationFrame(tick);
-    };
-
     hero.addEventListener("mousemove", onMove);
     hero.addEventListener("mouseleave", onLeave);
-    rafId = requestAnimationFrame(tick);
     return () => {
       hero.removeEventListener("mousemove", onMove);
       hero.removeEventListener("mouseleave", onLeave);
@@ -63,7 +69,7 @@ export function Hero({ banner }: { banner: Banner }) {
       id="hero-section"
       className="relative min-h-[640px] md:min-h-[720px] flex items-end hero-bg-dark overflow-hidden"
     >
-      <div className="absolute inset-0 industrial-grid opacity-60" />
+      <div className="absolute inset-0 industrial-grid opacity-60 hero-parallax-bg" />
       <div ref={glowRef} className="hero-cursor-glow" />
       <svg
         className="absolute inset-0 w-full h-full"
@@ -108,8 +114,8 @@ export function Hero({ banner }: { banner: Banner }) {
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-5 md:px-8 pt-40 pb-20 md:pb-28 w-full">
-        <div className="max-w-2xl reveal">
+      <div className="hero-content relative max-w-7xl mx-auto px-5 md:px-8 pt-40 pb-20 md:pb-28 w-full">
+        <div className="max-w-2xl hero-stagger">
           <div className="flex items-center gap-2 mb-6">
             <span
               className="h-px w-8"
@@ -138,7 +144,7 @@ export function Hero({ banner }: { banner: Banner }) {
           </div>
         </div>
 
-        <div className="mt-16 md:mt-20 grid grid-cols-3 gap-6 max-w-xl border-t border-white/10 pt-8 reveal">
+        <div className="mt-16 md:mt-20 grid grid-cols-3 gap-6 max-w-xl border-t border-white/10 pt-8 hero-stagger hero-stats">
           <div>
             <p className="text-2xl md:text-3xl font-extrabold text-white">
               1992

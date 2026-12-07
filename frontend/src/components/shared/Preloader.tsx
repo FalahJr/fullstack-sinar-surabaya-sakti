@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 /**
- * Preloader — logo + progress bar. Auto-hide setelah page load.
- * Client component karna butuh timer & DOM manipulation.
+ * Preloader — logo perusahaan + counter persen besar + garis progres.
+ * Keluar dengan panel tersapu ke atas diikuti tirai merah brand.
  */
 export function Preloader() {
   const [progress, setProgress] = useState(0);
@@ -24,11 +25,10 @@ export function Preloader() {
       window.addEventListener("load", onLoad, { once: true });
     }
 
-    let raf = 0;
     const timer = window.setInterval(() => {
       setProgress((prev) => {
         const target = loadedRef.current ? 100 : 88;
-        const inc = loadedRef.current ? 14 : Math.random() * 9 + 3;
+        const inc = loadedRef.current ? 9 : Math.random() * 7 + 2;
         return Math.min(prev + inc, target);
       });
     }, 90);
@@ -40,17 +40,17 @@ export function Preloader() {
     return () => {
       window.clearInterval(timer);
       window.clearTimeout(safety);
-      cancelAnimationFrame(raf);
     };
   }, []);
 
   useEffect(() => {
     if (progress >= 100 && !hidden) {
+      // Jeda singkat supaya penampang kabel utuh sempat terlihat
       const t = window.setTimeout(() => {
         setHidden(true);
         document.body.classList.remove("preloader-active");
-        window.setTimeout(() => setRemoved(true), 800);
-      }, 250);
+        window.setTimeout(() => setRemoved(true), 1100);
+      }, 450);
       return () => window.clearTimeout(t);
     }
   }, [progress, hidden]);
@@ -63,21 +63,40 @@ export function Preloader() {
       className={hidden ? "preloader-hide" : ""}
       aria-hidden="true"
     >
-      <div className="preloader-logo">
-        <span className="preloader-mark">S</span>
-        <span>
-          <span className="preloader-name block">SINAR SURABAYASAKTI</span>
-          <span className="preloader-sub block">SUPREME Cable Distributor</span>
-        </span>
-      </div>
-      <div className="preloader-progress">
-        <div className="preloader-bar">
-          <div
-            className="preloader-bar-fill"
-            style={{ width: `${progress}%` }}
-          />
+      <div className="preloader-curtain" />
+      <div className="preloader-panel">
+        <div className="preloader-center">
+          <div className="preloader-logo">
+            <Image
+              src="/images/cakra-group/LOGO-3S-SBY.png"
+              alt=""
+              width={1600}
+              height={1389}
+              sizes="132px"
+              preload
+            />
+          </div>
+
+          <div className="preloader-brand">
+            <span className="preloader-name">SINAR SURABAYASAKTI</span>
+            <span className="preloader-sub">SUPREME Cable Distributor</span>
+          </div>
         </div>
-        <div className="preloader-pct">{Math.round(progress)}%</div>
+
+        <div className="preloader-meta preloader-meta-left">
+          Est. 1992
+          <span>Sidoarjo, Jawa Timur</span>
+        </div>
+        <div className="preloader-meta preloader-meta-right">
+          <span className="preloader-pct">
+            {String(Math.round(progress)).padStart(3, "0")}
+          </span>
+          <span className="preloader-pct-unit">%</span>
+        </div>
+
+        <div className="preloader-line">
+          <span style={{ transform: `scaleX(${progress / 100})` }} />
+        </div>
       </div>
     </div>
   );

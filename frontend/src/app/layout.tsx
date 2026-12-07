@@ -54,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
       >
         <Preloader />
+        <div className="scroll-progress" aria-hidden="true" />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

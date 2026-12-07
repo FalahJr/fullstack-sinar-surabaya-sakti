@@ -21,11 +21,12 @@ export function ProductCategories({ categories }: Props) {
           </h2>
         </div>
         <div className="mt-12 grid md:grid-cols-2 gap-6">
-          {categories.map((c) => (
+          {categories.map((c, i) => (
             <Link
               key={c.slug}
               href={routes.productsByCategory(c.slug)}
               className="lift-card group block card-surface rounded-xl p-8 reveal"
+              data-reveal={i % 2 === 0 ? "left" : "right"}
             >
               <span className="num-badge">{c.number}</span>
               <h3 className="mt-4 text-xl font-bold">{c.name}</h3>

@@ -20,7 +20,7 @@ export function WhyChooseUs({ items }: Props) {
               key={item.title}
               className="lift-card card-surface rounded-xl p-6 reveal"
             >
-              <span className="num-badge text-2xl">
+              <span className="num-badge num-flash text-2xl">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-3 font-bold text-[15px]">{item.title}</h3>

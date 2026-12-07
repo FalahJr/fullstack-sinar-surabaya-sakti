@@ -36,6 +36,7 @@ export function FeaturedProducts({
               key={p.id}
               href={routes.productDetail(p.id)}
               className="lift-card block card-surface rounded-xl overflow-hidden reveal"
+              data-reveal="tilt"
             >
               <div className="aspect-[4/3] img-placeholder text-xs">
                 [PRODUCT IMAGE]

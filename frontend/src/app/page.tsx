@@ -1,5 +1,8 @@
 import { Hero } from "@/components/sections/Hero";
 import { CompanyIntro } from "@/components/sections/CompanyIntro";
+import { CakraGroup } from "@/components/sections/CakraGroup";
+import { Gallery } from "@/components/sections/Gallery";
+import { galleryImages } from "@/constants/gallery";
 import { ProductCategories } from "@/components/sections/ProductCategories";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { Industries } from "@/components/sections/Industries";
@@ -45,6 +48,8 @@ export default async function HomePage() {
       <WhyChooseUs items={company.whyChooseUs} />
       <Industries industries={company.industries} />
       <FeaturedProducts products={featured} />
+      <Gallery images={galleryImages} />
+      <CakraGroup />
       <CtaBanner />
     </>
   );

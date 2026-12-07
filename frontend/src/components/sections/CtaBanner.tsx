@@ -14,17 +14,21 @@ export function CtaBanner({
 }: Props) {
   return (
     <section
-      className="py-16 md:py-20"
+      className="cta-banner py-16 md:py-20"
       style={{ background: "var(--color-primary)" }}
     >
+      <div className="cta-stripes" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-        <h3 className="text-white text-xl md:text-2xl font-bold max-w-lg">
+        <h3
+          className="reveal text-white text-xl md:text-2xl font-bold max-w-lg"
+          data-reveal="left"
+        >
           {title}
         </h3>
-        <div className="flex gap-3">
+        <div className="reveal flex gap-3" data-reveal="zoom">
           <Link
             href={ctaHref}
-            className="btn bg-white"
+            className="btn bg-white cta-pulse"
             style={{ color: "var(--color-primary)" }}
           >
             {ctaLabel}

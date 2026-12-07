@@ -29,16 +29,18 @@ export function Industries({ industries }: Props) {
             Serving Diverse Industries
           </h2>
         </div>
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="reveal industries-current" aria-hidden="true" />
+        <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {industries.map((ind, i) => {
             const Icon = icons[i % icons.length];
             return (
               <div
                 key={ind}
-                className="border border-white/10 rounded-sm p-5 flex flex-col items-center text-center gap-3 hover:border-white/30 transition-colors reveal"
+                className="border border-white/10 rounded-sm p-5 flex flex-col items-center text-center gap-3 hover:border-white/30 reveal"
+                data-reveal="zoom"
               >
                 <Icon
-                  className="w-6 h-6"
+                  className="industry-icon w-6 h-6"
                   style={{ color: "var(--color-secondary)" }}
                 />
                 <span className="text-xs font-medium text-white/80">{ind}</span>

@@ -88,78 +88,136 @@ footer,
   position: fixed;
   inset: 0;
   z-index: 100;
+  pointer-events: auto;
+}
+.preloader-panel,
+.preloader-curtain {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 800ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+.preloader-curtain {
+  background: var(--color-primary);
+  transition-delay: 140ms;
+}
+.preloader-panel {
   background: var(--preloader-bg);
+  display: grid;
+  place-items: center;
+}
+/* Keluar: panel tersapu ke atas, tirai merah menyusul */
+#preloader.preloader-hide {
+  pointer-events: none;
+}
+#preloader.preloader-hide .preloader-panel,
+#preloader.preloader-hide .preloader-curtain {
+  clip-path: inset(0 0 100% 0);
+}
+#preloader.preloader-hide .preloader-center {
+  opacity: 0;
+  transform: translateY(-24px) scale(0.96);
+}
+
+.preloader-center {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 28px;
-  transition: transform 700ms cubic-bezier(0.76, 0, 0.24, 1);
+  gap: 26px;
+  transition:
+    opacity 400ms ease,
+    transform 600ms cubic-bezier(0.76, 0, 0.24, 1);
+  animation: preloader-fade-in 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
-#preloader .preloader-logo {
+
+.preloader-logo {
+  width: 132px;
+  animation: preloader-logo-in 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.preloader-logo img {
+  width: 100%;
+  height: auto;
+}
+
+.preloader-brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  opacity: 0;
-  animation: preloader-fade-in 700ms ease 120ms forwards;
+  gap: 4px;
 }
-#preloader .preloader-mark {
-  width: 52px;
-  height: 52px;
-  border-radius: 6px;
-  background: var(--color-primary);
-  color: #fff;
-  font-weight: 800;
-  font-size: 26px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#preloader .preloader-name {
+.preloader-name {
   font-weight: 800;
   font-size: 15px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.14em;
   color: var(--color-ink);
 }
-#preloader .preloader-sub {
-  font-size: 11px;
+.preloader-sub {
+  font-size: 11.5px;
   font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--color-ink-soft);
-  margin-top: 2px;
 }
-#preloader .preloader-progress {
-  width: min(240px, 60vw);
-  opacity: 0;
-  animation: preloader-fade-in 600ms ease 350ms forwards;
+
+.preloader-meta {
+  position: absolute;
+  bottom: 28px;
+  color: var(--color-ink-soft);
+  animation: preloader-fade-in 600ms ease 250ms backwards;
 }
-#preloader .preloader-bar {
-  height: 3px;
-  border-radius: 999px;
-  background: var(--color-line);
-  overflow: hidden;
-}
-#preloader .preloader-bar-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--color-primary),
-    var(--color-accent-orange)
-  );
-  transition: width 180ms ease-out;
-}
-#preloader .preloader-pct {
-  margin-top: 10px;
+.preloader-meta-left {
+  left: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   font-size: 12px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+.preloader-meta-left span {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--color-ink-soft);
-  text-align: right;
 }
-#preloader.preloader-hide {
-  transform: translateY(-100%);
+.preloader-meta-right {
+  right: 32px;
+  bottom: 18px;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1;
 }
+.preloader-pct {
+  font-size: clamp(56px, 9vw, 112px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+.preloader-pct-unit {
+  margin-top: 0.4em;
+  margin-left: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.preloader-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--color-line);
+}
+.preloader-line span {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+  transform-origin: left center;
+  transition: transform 240ms ease-out;
+}
+
 body.preloader-active {
   overflow: hidden;
 }
@@ -171,6 +229,21 @@ body.preloader-active {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+@keyframes preloader-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-30deg);
+  }
+}
+@media (max-width: 640px) {
+  .preloader-meta-left {
+    left: 20px;
+    bottom: 22px;
+  }
+  .preloader-meta-right {
+    right: 20px;
   }
 }
 
@@ -387,19 +460,6 @@ body.preloader-active {
   text-align: center;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .card-surface {
   background: var(--color-card);
   border: 1px solid var(--color-line);
@@ -596,11 +656,6 @@ body.preloader-active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    transition: none;
-    opacity: 1;
-    transform: none;
-  }
   .cable-line {
     animation: none;
     stroke-dashoffset: 0;
@@ -608,7 +663,1117 @@ body.preloader-active {
   .hero-glow {
     animation: none;
   }
-  #preloader {
+  .preloader-panel,
+  .preloader-curtain,
+  .preloader-center {
     transition: none;
+  }
+  .preloader-logo,
+  .preloader-center,
+  .preloader-meta {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Cakra Group section
+   ============================================================ */
+.cakra-group {
+  /* Fade surface → bg: menyambung dari section Gallery di atasnya */
+  background: linear-gradient(
+    180deg,
+    var(--color-surface) 0%,
+    var(--color-bg) 100%
+  );
+}
+.cakra-group-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--color-line) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 55%,
+    #000 0%,
+    transparent 75%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 55%,
+    #000 0%,
+    transparent 75%
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Garis penghubung antar kartu — tergambar kiri → kanan saat terlihat */
+.cakra-connector {
+  display: none;
+}
+@media (min-width: 768px) {
+  .cakra-connector {
+    display: block;
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    top: 132px; /* = padding atas kartu + setengah tinggi frame logo */
+    height: 2px;
+    translate: none;
+  }
+}
+.cakra-connector-line {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00a2d9, #e00d30 50%, #29c4ec);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1200ms cubic-bezier(0.65, 0, 0.35, 1) 250ms;
+}
+.cakra-connector.is-visible .cakra-connector-line {
+  transform: scaleX(1);
+}
+
+/* Kartu */
+.cakra-card {
+  --cakra-accent: var(--color-primary);
+}
+.cakra-card-inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44px 24px 36px;
+  border-radius: 18px;
+  overflow: hidden;
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms ease,
+    border-color 360ms ease,
+    background-color 300ms ease;
+}
+.cakra-card-inner::before {
+  /* glow aksen di belakang logo */
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  width: 120%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--cakra-accent) 22%, transparent) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+.cakra-card-inner:hover {
+  transform: translateY(-8px);
+  border-color: color-mix(in srgb, var(--cakra-accent) 45%, var(--color-line));
+  box-shadow:
+    0 24px 48px -20px color-mix(in srgb, var(--cakra-accent) 45%, transparent),
+    var(--shadow-card);
+}
+.cakra-card-inner:hover::before {
+  opacity: 1;
+}
+
+.cakra-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--cakra-accent);
+  background: color-mix(in srgb, var(--cakra-accent) 12%, transparent);
+}
+
+/* Frame logo: tile putih bulat supaya logo tetap terbaca di dark mode */
+.cakra-logo-frame {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  display: grid;
+  place-items: center;
+}
+.cakra-logo-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: conic-gradient(
+    from 0deg,
+    var(--cakra-accent),
+    transparent 35%,
+    transparent 65%,
+    var(--cakra-accent)
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 2px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 2px)
+  );
+  opacity: 0.35;
+  transition: opacity 300ms ease;
+  animation: cakra-spin 10s linear infinite;
+  animation-play-state: paused;
+}
+.cakra-card-inner:hover .cakra-logo-ring {
+  opacity: 1;
+  animation-play-state: running;
+}
+.cakra-logo {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 6px var(--color-card),
+    0 10px 24px -12px rgba(20, 24, 31, 0.35);
+  /* state awal animasi masuk */
+  opacity: 0;
+  transform: scale(0.6) rotate(-12deg);
+  transition:
+    opacity 600ms ease,
+    transform 800ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 220ms);
+}
+.cakra-logo img {
+  padding: 14px;
+  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cakra-card.is-visible .cakra-logo {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+}
+.cakra-card-inner:hover .cakra-logo img {
+  transform: scale(1.08);
+}
+
+.cakra-underline {
+  display: block;
+  margin-top: 14px;
+  height: 3px;
+  width: 28px;
+  border-radius: 999px;
+  background: var(--cakra-accent);
+  transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cakra-card-inner:hover .cakra-underline {
+  width: 64px;
+}
+
+@keyframes cakra-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cakra-connector-line,
+  .cakra-logo {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  .cakra-logo-ring {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Gallery — tiles + loading (shimmer → blur-up → sharp)
+   ============================================================ */
+.gallery-tile {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  cursor: zoom-in;
+  outline: none;
+}
+.gallery-tile:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--color-surface),
+    0 0 0 5px var(--color-secondary);
+}
+.gallery-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--color-line);
+  transform: translateZ(0); /* clip radius saat img di-scale (Safari) */
+}
+
+/* Lapisan 1: thumbnail kecil di-blur, langsung tampil */
+.gallery-blur,
+.lightbox-ambient {
+  position: absolute;
+  inset: 0;
+  background-image: var(--blur-src);
+  background-size: cover;
+  background-position: center;
+}
+.gallery-blur {
+  filter: blur(18px) saturate(1.1);
+  transform: scale(1.15);
+  transition: opacity 600ms ease 200ms;
+}
+
+/* Lapisan 2: kilau shimmer selama gambar dimuat */
+.gallery-shimmer,
+.lightbox-figure::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.28) 45%,
+    rgba(255, 255, 255, 0.28) 55%,
+    transparent 75%
+  );
+  background-size: 250% 100%;
+  animation: gallery-shimmer 1.4s linear infinite;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+@keyframes gallery-shimmer {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -130% 0;
+  }
+}
+
+/* Lapisan 3: gambar asli — blur-to-sharp + fade saat selesai dimuat */
+.gallery-img {
+  opacity: 0;
+  filter: blur(12px);
+  transform: scale(1.06);
+  transition:
+    opacity 700ms ease,
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gallery-tile[data-loaded] .gallery-img {
+  opacity: 1;
+  filter: none;
+  transform: scale(1);
+}
+.gallery-tile[data-loaded] .gallery-shimmer {
+  opacity: 0;
+  animation: none;
+}
+.gallery-tile[data-loaded] .gallery-blur {
+  opacity: 0;
+}
+.gallery-tile[data-loaded]:hover .gallery-img {
+  transform: scale(1.06);
+}
+
+/* Overlay hover */
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+  background: linear-gradient(
+    180deg,
+    transparent 40%,
+    rgba(10, 14, 20, 0.78) 100%
+  );
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+.gallery-tile:hover .gallery-overlay,
+.gallery-tile:focus-visible .gallery-overlay {
+  opacity: 1;
+}
+.gallery-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  transform: translateY(10px);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gallery-tile:hover .gallery-caption,
+.gallery-tile:focus-visible .gallery-caption {
+  transform: translateY(0);
+}
+.gallery-chip {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+.gallery-expand {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 300ms ease;
+}
+.gallery-tile:hover .gallery-expand,
+.gallery-tile:focus-visible .gallery-expand {
+  transform: scale(1);
+  opacity: 1;
+}
+/* Layar sentuh tidak punya hover: tampilkan caption permanen */
+@media (hover: none) {
+  .gallery-overlay,
+  .gallery-expand {
+    opacity: 1;
+  }
+  .gallery-expand {
+    transform: scale(1);
+  }
+  .gallery-caption {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Gallery lightbox (dialog)
+   ============================================================ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: #07090d;
+  /* clip (bukan hidden): elemen overflow:hidden masih bisa di-scroll via JS */
+  overflow: clip;
+  animation: lightbox-in 280ms ease both;
+}
+.lightbox::backdrop {
+  background: transparent;
+}
+.lightbox[data-closing] {
+  animation: lightbox-out 220ms ease both;
+}
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lightbox-out {
+  to {
+    opacity: 0;
+  }
+}
+.lightbox-ambient {
+  filter: blur(60px) saturate(1.3);
+  transform: scale(1.3);
+  opacity: 0.35;
+  animation: lightbox-in 600ms ease both;
+}
+.lightbox-shell {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+.lightbox-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition:
+    background-color 180ms,
+    transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lightbox-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.lightbox-btn:active {
+  transform: scale(0.92);
+}
+.lightbox-btn:focus-visible,
+.lightbox-thumb:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 72px;
+  touch-action: pan-y;
+}
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 52px;
+  height: 52px;
+  transform: translateY(-50%);
+}
+.lightbox-nav:active {
+  transform: translateY(-50%) scale(0.92);
+}
+.lightbox-nav-prev {
+  left: 14px;
+}
+.lightbox-nav-next {
+  right: 14px;
+}
+.lightbox-figure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  animation: lightbox-fade 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.lightbox-figure[data-dir="next"] {
+  animation-name: lightbox-slide-next;
+}
+.lightbox-figure[data-dir="prev"] {
+  animation-name: lightbox-slide-prev;
+}
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes lightbox-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+@keyframes lightbox-slide-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+.lightbox-figure::before {
+  content: "";
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+.lightbox-figure[data-loaded]::before {
+  opacity: 0;
+  animation: none;
+}
+.lightbox-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 999px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--color-primary);
+  animation: lightbox-spin 800ms linear infinite;
+  transition: opacity 250ms ease;
+}
+.lightbox-figure[data-loaded] .lightbox-spinner {
+  opacity: 0;
+  animation: none;
+}
+@keyframes lightbox-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lightbox-img {
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    opacity 450ms ease,
+    filter 600ms ease;
+}
+.lightbox-figure[data-loaded] .lightbox-img {
+  opacity: 1;
+  filter: none;
+}
+.lightbox-preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lightbox-bottom {
+  padding: 14px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lightbox-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px;
+  margin: 0 auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+.lightbox-thumbs::-webkit-scrollbar {
+  display: none;
+}
+.lightbox-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 72px;
+  height: 52px;
+  border-radius: 8px;
+  overflow: hidden;
+  opacity: 0.45;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+.lightbox-thumb:hover {
+  opacity: 0.8;
+}
+.lightbox-thumb[aria-current] {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .lightbox-stage {
+    padding: 0 8px;
+  }
+  .lightbox-nav {
+    width: 42px;
+    height: 42px;
+    background: rgba(0, 0, 0, 0.4);
+  }
+  .lightbox-nav-prev {
+    left: 8px;
+  }
+  .lightbox-nav-next {
+    right: 8px;
+  }
+  .lightbox-thumb {
+    width: 56px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-img,
+  .lightbox-img {
+    transition: opacity 200ms ease;
+    filter: none;
+    transform: none;
+  }
+  .gallery-shimmer,
+  .lightbox-figure::before,
+  .lightbox-figure,
+  .lightbox-ambient,
+  .lightbox {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Motion system — scroll reveal
+   Prinsip performa:
+   - Hanya animasikan opacity / translate / scale / rotate / clip-path
+     (diproses GPU, tanpa layout ulang).
+   - Satu IntersectionObserver global (RevealOnScroll), sekali jalan.
+   - Efek yang mengikuti posisi scroll memakai CSS scroll-driven
+     animations (tanpa JS, jalan di compositor) bila browser mendukung.
+   ============================================================ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-dur: 800ms;
+}
+
+/* Reveal memakai properti individual (translate/scale/rotate), BUKAN
+   transform — jadi efek hover yang memakai transform (.lift-card) tidak
+   bentrok. Delay per-properti: reveal ikut --reveal-delay, hover 0ms. */
+.reveal {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity var(--reveal-dur) var(--ease-out),
+    translate var(--reveal-dur) var(--ease-out),
+    scale var(--reveal-dur) var(--ease-out),
+    rotate var(--reveal-dur) var(--ease-out),
+    clip-path 1100ms var(--ease-out),
+    transform 260ms var(--ease-out),
+    box-shadow 260ms ease,
+    border-color 260ms ease,
+    background-color 300ms ease,
+    color 300ms ease;
+  transition-delay:
+    var(--reveal-delay, 0ms), var(--reveal-delay, 0ms),
+    var(--reveal-delay, 0ms), var(--reveal-delay, 0ms),
+    var(--reveal-delay, 0ms), 0ms, 0ms, 0ms, 0ms, 0ms;
+}
+.reveal.is-visible {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  rotate: none;
+}
+
+/* Varian arah */
+.reveal[data-reveal="left"] {
+  translate: -56px 0;
+}
+.reveal[data-reveal="right"] {
+  translate: 56px 0;
+}
+.reveal[data-reveal="zoom"] {
+  translate: 0 18px;
+  scale: 0.9;
+}
+/* Terangkat ke "rak": miring dari bawah lalu tegak */
+.reveal[data-reveal="tilt"] {
+  translate: 0 44px;
+  rotate: x 16deg;
+  transform-origin: 50% 100%;
+}
+:has(> .reveal[data-reveal="tilt"]) {
+  perspective: 1400px;
+}
+/* Terbuka seperti rana kamera / pintu: dari bawah ke atas.
+   Clip dipasang di ANAK elemen, bukan .reveal-nya sendiri — elemen yang
+   ter-clip penuh dianggap tidak terlihat oleh IntersectionObserver. */
+.reveal[data-reveal="clip"] {
+  translate: none;
+}
+.reveal[data-reveal="clip"] > * {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1100ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-reveal="clip"].is-visible > * {
+  /* sedikit negatif supaya focus ring / bayangan tidak terpotong */
+  clip-path: inset(-12px);
+}
+.reveal.is-visible[data-reveal] {
+  translate: none;
+  scale: none;
+  rotate: none;
+}
+.cakra-connector.reveal {
+  translate: none;
+}
+
+/* ---------- Koreografi judul section ----------
+   Eyebrow geser masuk → judul muncul dari balik "mask" → paragraf. */
+.reveal .eyebrow {
+  opacity: 0;
+  translate: -16px 0;
+  transition:
+    opacity 600ms ease,
+    translate 700ms var(--ease-out);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 60ms);
+}
+.reveal h2 {
+  clip-path: inset(100% -6% -12% -6%);
+  translate: 0 0.35em;
+  transition:
+    clip-path 1000ms var(--ease-out),
+    translate 1000ms var(--ease-out);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 140ms);
+}
+.reveal h2 + p {
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 700ms ease,
+    translate 800ms var(--ease-out);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 300ms);
+}
+.reveal.is-visible .eyebrow,
+.reveal.is-visible h2 + p {
+  opacity: 1;
+  translate: none;
+}
+.reveal.is-visible h2 {
+  clip-path: inset(-12% -6% -12% -6%);
+  translate: none;
+}
+
+/* ---------- Hero ----------
+   Konten & garis kabel menunggu tirai preloader terangkat, lalu masuk
+   berurutan — transisi preloader → halaman terasa satu gerakan. */
+.hero-stagger > * {
+  animation: hero-in 1000ms var(--ease-out) backwards;
+  animation-delay: calc(var(--hero-base, 0ms) + var(--i, 0) * 120ms);
+}
+.hero-stagger > :nth-child(2) {
+  --i: 1;
+}
+.hero-stagger > :nth-child(3) {
+  --i: 2;
+}
+.hero-stagger > :nth-child(4) {
+  --i: 3;
+}
+.hero-stagger > h1 {
+  animation-name: hero-title-in;
+  animation-duration: 1200ms;
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
+@keyframes hero-title-in {
+  from {
+    clip-path: inset(100% 0 -20% 0);
+    translate: 0 0.4em;
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+.hero-stats {
+  --hero-base: 520ms;
+  position: relative;
+}
+.hero-stats::before {
+  /* garis atas stats tergambar kiri → kanan */
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+  transform-origin: left;
+  animation: line-draw 1400ms var(--ease-out) 450ms backwards;
+}
+@keyframes line-draw {
+  from {
+    scale: 0 1;
+  }
+}
+/* Jeda semua animasi hero selama preloader masih menutupi layar */
+body:has(#preloader:not(.preloader-hide)) .hero-stagger > *,
+body:has(#preloader:not(.preloader-hide)) .hero-stats::before,
+body:has(#preloader:not(.preloader-hide)) .cable-line {
+  animation-play-state: paused;
+}
+
+/* ---------- Company intro ----------
+   Foto "dibuka" seperti pintu gudang; garis statistik tumbuh ke atas. */
+.reveal .intro-media {
+  scale: 1.18;
+  transition:
+    clip-path 1100ms var(--ease-out),
+    scale 1600ms var(--ease-out);
+  transition-delay:
+    var(--reveal-delay, 0ms), calc(var(--reveal-delay, 0ms) + 100ms);
+}
+.reveal.is-visible .intro-media {
+  scale: none;
+}
+.intro-stat {
+  position: relative;
+  padding-left: 12px;
+}
+.intro-stat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--stat-color);
+  transform-origin: bottom;
+  scale: 1 0;
+  transition: scale 800ms var(--ease-out);
+  transition-delay: calc(500ms + var(--i, 0) * 140ms);
+}
+.reveal.is-visible .intro-stat::before {
+  scale: 1 1;
+}
+
+/* ---------- Why choose us ----------
+   Angka 01 → 04 menyala berurutan: alasan dibaca sebagai urutan. */
+.reveal.is-visible .num-badge.num-flash {
+  animation: num-flash 1400ms ease calc(var(--reveal-delay, 0ms) + 450ms);
+}
+@keyframes num-flash {
+  30%,
+  55% {
+    color: var(--color-primary);
+  }
+}
+
+/* ---------- Industries ----------
+   "Arus listrik" mengalir di garis, ikon tiap industri menyala saat
+   dialiri — kami menyuplai kebutuhan kabel ke banyak sektor. */
+.industries-current {
+  position: relative;
+  height: 2px;
+  margin-top: 40px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  translate: none;
+}
+.industries-current::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-secondary),
+    var(--color-accent-yellow)
+  );
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 1300ms cubic-bezier(0.65, 0, 0.35, 1) 150ms;
+}
+.industries-current.is-visible::before {
+  scale: 1 1;
+}
+.industries-current::after {
+  /* percikan arus yang melintas sekali */
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 80px;
+  left: -80px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(253, 203, 4, 0.9),
+    transparent 70%
+  );
+  opacity: 0;
+}
+.industries-current.is-visible::after {
+  animation: current-spark 1300ms cubic-bezier(0.65, 0, 0.35, 1) 150ms;
+}
+@keyframes current-spark {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: calc(100vw) 0;
+  }
+}
+.industry-icon {
+  opacity: 0.25;
+  scale: 0.7;
+  transition:
+    opacity 500ms ease,
+    scale 600ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 600ms ease;
+  transition-delay: calc(var(--reveal-delay, 0ms) + 350ms);
+}
+.reveal.is-visible .industry-icon {
+  opacity: 1;
+  scale: none;
+  filter: drop-shadow(0 0 10px rgba(69, 150, 241, 0.55));
+}
+
+/* ---------- CTA banner ----------
+   Garis diagonal bergerak mengikuti scroll + tombol berdenyut sekali:
+   dorongan terakhir sebelum pengunjung menghubungi. */
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cta-stripes {
+  position: absolute;
+  inset: -50% -10%;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.07) 0 2px,
+    transparent 2px 28px
+  );
+  pointer-events: none;
+}
+.reveal.is-visible .cta-pulse {
+  animation: cta-pulse 1600ms ease calc(var(--reveal-delay, 0ms) + 700ms) 1;
+}
+@keyframes cta-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0);
+  }
+}
+
+/* ---------- Scroll-driven (progressive enhancement) ----------
+   Tanpa dukungan browser: elemen ini statis, tidak ada yang rusak. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  /* Progres baca: garis merah seperti kabel yang ditarik */
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      var(--color-primary),
+      var(--color-accent-orange)
+    );
+    transform-origin: left;
+    animation: scroll-grow linear both;
+    animation-timeline: scroll(root block);
+    pointer-events: none;
+  }
+  @keyframes scroll-grow {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+
+  /* Hero: konten menjauh & memudar, grid latar bergerak lebih lambat
+     (parallax) — memberi kedalaman saat masuk ke konten. */
+  .hero-content {
+    animation: hero-exit linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 90%;
+  }
+  @keyframes hero-exit {
+    to {
+      translate: 0 -90px;
+      opacity: 0.1;
+    }
+  }
+  .hero-parallax-bg {
+    top: -140px; /* cadangan supaya tepi atas tidak kosong saat bergeser */
+    animation: hero-bg-drift linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes hero-bg-drift {
+    to {
+      translate: 0 140px;
+    }
+  }
+
+  .cta-stripes {
+    animation: stripes-drift linear both;
+    animation-timeline: view();
+  }
+  @keyframes stripes-drift {
+    from {
+      translate: -60px 0;
+    }
+    to {
+      translate: 60px 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal .eyebrow,
+  .reveal h2,
+  .reveal h2 + p,
+  .reveal[data-reveal="clip"] > *,
+  .reveal .intro-media,
+  .intro-stat::before,
+  .industry-icon,
+  .industries-current::before {
+    transition: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+    clip-path: none !important;
+  }
+  .hero-stagger > *,
+  .hero-stats::before,
+  .num-badge,
+  .industries-current::after,
+  .cta-pulse,
+  .scroll-progress,
+  .hero-content,
+  .hero-parallax-bg,
+  .cta-stripes {
+    animation: none !important;
+  }
+  .scroll-progress {
+    display: none;
   }
 }

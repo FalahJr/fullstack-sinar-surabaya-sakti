@@ -46,7 +46,9 @@ export function RevealOnScroll() {
           }
         });
       },
-      { threshold: 0.12 },
+      // rootMargin bawah -8%: animasi mulai sedikit setelah elemen masuk
+      // layar, jadi gerakannya benar-benar terlihat pengunjung.
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
     els.forEach((el) => io.observe(el));
 
