@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -59,12 +60,15 @@ export function Header() {
               href={routes.home}
               className="flex items-center gap-3 shrink-0"
             >
-              <span
-                className="w-10 h-10 rounded-sm flex items-center justify-center font-extrabold text-white text-lg"
-                style={{ background: "var(--color-primary)" }}
-              >
-                S
-              </span>
+              <Image
+                src="/images/cakra-group/LOGO-3S-SBY.png"
+                alt="Logo PT Sinar Surabayasakti"
+                width={1600}
+                height={1389}
+                sizes="48px"
+                className="w-[46px] h-auto"
+                preload
+              />
               <span className="brand-name leading-tight">
                 <span className="block font-bold text-[15px] tracking-tight">
                   SINAR SURABAYASAKTI

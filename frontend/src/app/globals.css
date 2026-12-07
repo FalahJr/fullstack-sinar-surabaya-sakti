@@ -1777,3 +1777,39 @@ body:has(#preloader:not(.preloader-hide)) .cable-line {
     display: none;
   }
 }
+
+/* ============================================================
+   Download center — tombol download per brand
+   ============================================================ */
+.brand-download {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-line);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-ink);
+  transition:
+    border-color 180ms,
+    background-color 180ms,
+    color 180ms;
+}
+.brand-download:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+}
+.brand-download:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.brand-download-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--brand);
+}

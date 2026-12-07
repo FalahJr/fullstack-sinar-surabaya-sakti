@@ -28,7 +28,7 @@ export const siteConfig = {
     "Kabel PLN",
     "Kabel TELKOM",
   ],
-  ogImage: "/og-default.jpg",
+  ogImage: "/og-default.png",
   themeColor: "#e00d30",
   author: "PT Sinar Surabayasakti",
   twitter: {

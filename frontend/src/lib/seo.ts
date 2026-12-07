@@ -97,8 +97,5 @@ export function buildMetadata({
         ? { "msvalidate.01": siteConfig.verification.bing }
         : undefined,
     },
-    icons: {
-      icon: "/favicon.ico",
-    },
   };
 }

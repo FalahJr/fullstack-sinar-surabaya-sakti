@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import { Download, FileText, Info } from "lucide-react";
 import type { DownloadDocument } from "@/types";
-import { downloadCategories } from "@/constants/downloads";
+import { downloadBrands, downloadCategories } from "@/constants/downloads";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -64,7 +65,7 @@ export function DownloadsExplorer({ documents }: Props) {
               {list.map((doc) => (
                 <div
                   key={doc.id}
-                  className="flex items-center justify-between gap-4 card-surface rounded-xl px-5 py-4 hover:border-[var(--color-primary)] transition-colors"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 card-surface rounded-xl px-5 py-5"
                 >
                   <div className="flex items-center gap-4 min-w-0">
                     <div
@@ -85,13 +86,37 @@ export function DownloadsExplorer({ documents }: Props) {
                       </p>
                     </div>
                   </div>
-                  <a
-                    href={doc.fileUrl}
-                    className="btn btn-outline-dark shrink-0 !py-2 !px-4 text-xs"
-                    download
+
+                  {/* Satu tombol per brand, ditumpuk di sebelah kanan */}
+                  <div
+                    className="grid grid-cols-2 sm:grid-cols-1 gap-2 sm:w-44 shrink-0"
+                    role="group"
+                    aria-label={`Download ${doc.title}`}
                   >
-                    <Download className="w-3.5 h-3.5" /> Download
-                  </a>
+                    {doc.files.map((file) => (
+                      <a
+                        key={file.brand}
+                        href={file.url}
+                        className="brand-download"
+                        style={
+                          {
+                            "--brand":
+                              downloadBrands.find((b) => b.id === file.brand)
+                                ?.color ?? "var(--color-ink)",
+                          } as CSSProperties
+                        }
+                        aria-label={`Download ${doc.title} ${file.brand}`}
+                        download
+                      >
+                        <span
+                          className="brand-download-dot"
+                          aria-hidden="true"
+                        />
+                        {file.brand}
+                        <Download className="w-3.5 h-3.5 ml-auto" />
+                      </a>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>

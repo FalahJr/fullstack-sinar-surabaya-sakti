@@ -46,7 +46,7 @@ export function localBusinessSchema() {
     "@type": "LocalBusiness",
     "@id": absoluteUrl("/#business"),
     name: companyInfo.name,
-    image: absoluteUrl("/og-default.jpg"),
+    image: absoluteUrl("/og-default.png"),
     url: siteConfig.url,
     telephone: companyInfo.phones[0],
     email: companyInfo.email,

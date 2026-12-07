@@ -77,12 +77,19 @@ export interface Product {
   documents: ProductDocument[];
 }
 
+/** Satu file unduhan per brand (mis. SUPREME, KABELINDO) */
+export interface DownloadFile {
+  brand: string;
+  url: string;
+}
+
 export interface DownloadDocument {
   id: string;
   title: string;
   category: string;
   fileType: string;
-  fileUrl: string;
+  /** Tiap dokumen punya versi per brand — tampil sebagai tombol terpisah */
+  files: DownloadFile[];
 }
 
 /**

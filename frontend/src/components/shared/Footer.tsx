@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { companyInfo } from "@/constants/company";
@@ -11,12 +12,14 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <span
-                className="w-10 h-10 rounded-sm flex items-center justify-center font-extrabold text-white text-lg"
-                style={{ background: "var(--color-primary)" }}
-              >
-                S
-              </span>
+              <Image
+                src="/images/cakra-group/LOGO-3S-SBY.png"
+                alt="Logo PT Sinar Surabayasakti"
+                width={1600}
+                height={1389}
+                sizes="48px"
+                className="w-[46px] h-auto"
+              />
               <span className="font-bold text-sm">SINAR SURABAYASAKTI</span>
             </div>
             <p className="text-sm text-gray-400 leading-relaxed">
